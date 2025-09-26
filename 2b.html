@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+  <body>
+    <h3>AJAX Example</h3>
+
+    <form id="form">
+      Name: <input name="name" required>
+      <button>Send</button>
+    </form>
+
+    <ul id="list"></ul>
+
+    <script>
+      const API = "https://jsonplaceholder.typicode.com/users";
+      const form = document.getElementById("form");
+      const list = document.getElementById("list");
+
+      // Load users
+      fetch(API).then(r => r.json()).then(d => {
+        d.forEach(u => list.innerHTML += `<li>${u.name}</li>`);
+      });
+
+      // Submit form
+      form.onsubmit = e => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(form));
+        fetch(API, {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify(data)
+        })
+        .then(r => r.json())
+        .then(u => list.innerHTML += `<li>${u.name}</li>`);
+        form.reset();
+      };
+    </script>
+  </body>
+</html>

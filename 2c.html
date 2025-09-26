@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>jQuery Validation</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    .error { color: red; font-size: 0.9em; }
+  </style>
+</head>
+<body>
+  <h2>Registration Form</h2>
+
+  <form id="regForm">
+    Name: <input name="name"><span class="error"></span><br><br>
+    Email: <input name="email"><span class="error"></span><br><br>
+    Phone: <input name="phone"><span class="error"></span><br><br>
+    Password: <input type="password" name="password"><span class="error"></span><br><br>
+    <button type="submit">Register</button>
+  </form>
+
+  <script>
+    $(function () {
+      $("#regForm").on("submit", function (e) {
+        e.preventDefault();   // stop normal form submit
+        $(".error").text(""); // clear previous errors
+
+        let name = $("[name=name]").val().trim();
+        let email = $("[name=email]").val().trim();
+        let phone = $("[name=phone]").val().trim();
+        let pass = $("[name=password]").val();
+
+        let valid = true;
+
+        if (name === "") {
+          $("[name=name]").next(".error").text("Name is required");
+          valid = false;
+        }
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+          $("[name=email]").next(".error").text("Invalid Email");
+          valid = false;
+        }
+        if (!/^\d{10}$/.test(phone)) {
+          $("[name=phone]").next(".error").text("Phone must be 10 digits");
+          valid = false;
+        }
+        if (pass.length < 6) {
+          $("[name=password]").next(".error").text("Password must be at least 6 characters");
+          valid = false;
+        }
+
+        if (valid) {
+          alert("Form submitted successfully!");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
